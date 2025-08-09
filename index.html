@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Section -->
+    <div id="loginSection" class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <h1>Employee Management System</h1>
+                <p>Welcome back! Please login to continue</p>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+            <div class="demo-credentials">
+                <p><strong>Demo Credentials:</strong></p>
+                <p>Username: <code>admin</code></p>
+                <p>Password: <code>admin123</code></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Section -->
+    <div id="dashboardSection" class="dashboard-container" style="display: none;">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-building"></i>
+                <span>Employee Management System</span>
+            </div>
+            <div class="nav-actions">
+                <button id="addEmployeeBtn" class="btn btn-primary">
+                    <i class="fas fa-plus"></i>
+                    Add Employee
+                </button>
+                <button id="logoutBtn" class="btn btn-secondary">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </div>
+        </nav>
+
+        <div class="main-content">
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <div class="stat-info">
+                        <h3 id="totalEmployees">0</h3>
+                        <p>Total Employees</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-chart-line"></i>
+                    <div class="stat-info">
+                        <h3 id="avgExperience">0</h3>
+                        <p>Avg. Experience (Years)</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-dollar-sign"></i>
+                    <div class="stat-info">
+                        <h3 id="totalSalary">$0</h3>
+                        <p>Total Salary</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="search-filter-section">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search employees...">
+                </div>
+                <div class="filter-options">
+                    <select id="designationFilter">
+                        <option value="">All Designations</option>
+                        <option value="Software Engineer">Software Engineer</option>
+                        <option value="Senior Developer">Senior Developer</option>
+                        <option value="Project Manager">Project Manager</option>
+                        <option value="HR Manager">HR Manager</option>
+                        <option value="Designer">Designer</option>
+                    </select>
+                    <select id="experienceFilter">
+                        <option value="">All Experience Levels</option>
+                        <option value="0-2">0-2 years</option>
+                        <option value="3-5">3-5 years</option>
+                        <option value="6-10">6-10 years</option>
+                        <option value="10+">10+ years</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="employees-table-container">
+                <table class="employees-table">
+                    <thead>
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Name</th>
+                            <th>Designation</th>
+                            <th>Experience</th>
+                            <th>Salary</th>
+                            <th>Address</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="employeesTableBody">
+                        <!-- Employee data will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Employee Modal -->
+    <div id="employeeModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Employee</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="employeeForm" class="employee-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="empId">Employee ID *</label>
+                        <input type="text" id="empId" required readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="empName">Full Name *</label>
+                        <input type="text" id="empName" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="empDesignation">Designation *</label>
+                        <select id="empDesignation" required>
+                            <option value="">Select Designation</option>
+                            <option value="Software Engineer">Software Engineer</option>
+                            <option value="Senior Developer">Senior Developer</option>
+                            <option value="Project Manager">Project Manager</option>
+                            <option value="HR Manager">HR Manager</option>
+                            <option value="Designer">Designer</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="empExperience">Years of Experience *</label>
+                        <input type="number" id="empExperience" min="0" max="50" step="0.5" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="empSalary">Annual Salary ($) *</label>
+                        <input type="number" id="empSalary" min="0" step="1000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="empAddress">Address *</label>
+                        <textarea id="empAddress" rows="3" required></textarea>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Employee</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
